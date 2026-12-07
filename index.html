@@ -227,7 +227,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <option value="jul">📅 July 2026 (Jul 1 – Jul 31, 2026)</option>
       <option value="aug">📅 August 2026 (Aug 1 – Aug 31)</option>
       <option value="sep">📅 September 2026 (Sep 1 – Sep 30)</option>
-    <option value="oct" selected>📅 October 2026 (Oct 1 – Oct 31)</option>
+    <option value="oct">📅 October 2026 (Oct 1 – Oct 31)</option>
+    <option value="nov" selected>📅 November 2026 (Nov 1 – Nov 30)</option>
     </select>
   </div>
 </div>
@@ -250,7 +251,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
         <option value="jul">📅 July 2026 (Jul 1 – Jul 31, 2026)</option>
       <option value="aug">📅 August 2026 (Aug 1 – Aug 31)</option>
       <option value="sep">📅 September 2026 (Sep 1 – Sep 30)</option>
-    <option value="oct" selected>📅 October 2026 (Oct 1 – Oct 31)</option>
+    <option value="oct">📅 October 2026 (Oct 1 – Oct 31)</option>
+    <option value="nov" selected>📅 November 2026 (Nov 1 – Nov 30)</option>
     </select>
     </div>
     <nav class="sidebar-nav">
@@ -288,7 +290,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
         </div>
         <div class="kpi-card">
           <div class="kpi-icon green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div>
-          <div class="kpi-card-body"><div class="kpi-meta">New Followers</div><div class="kpi-value" id="kpiFol">—</div><div class="kpi-footer"><span class="kpi-tag green" id="kpiFolTag">Total: 14,875</span><div class="kpi-spark-wrap"><div class="kpi-spark-label" id="sl3">—</div><canvas id="spark3"></canvas></div></div></div>
+          <div class="kpi-card-body"><div class="kpi-meta">New Followers</div><div class="kpi-value" id="kpiFol">—</div><div class="kpi-footer"><span class="kpi-tag green" id="kpiFolTag">Total: 15,004</span><div class="kpi-spark-wrap"><div class="kpi-spark-label" id="sl3">—</div><canvas id="spark3"></canvas></div></div></div>
         </div>
       </div>
     </div>
@@ -297,8 +299,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <div class="hb-top">
         <div class="hb-left">
           <div class="hb-eyebrow">Total Followers</div>
-                    <div class="hb-number" id="hbNumber">14,875</div>
-          <div class="hb-sub">As of <span id="followersAsOf">Oct 31, 2026</span></div>
+                    <div class="hb-number" id="hbNumber">15,004</div>
+          <div class="hb-sub">As of <span id="followersAsOf">Nov 30, 2026</span></div>
         </div>
         <div class="hb-stats">
           <div class="hb-stat"><div class="hb-stat-label">Impressions</div><div class="hb-stat-val" id="bImp">—</div><div class="hb-stat-sub" id="bImpS">—</div></div>
@@ -354,6 +356,30 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 // DATA — injected by Claude when building
 // ═══════════════════════════════════════
 const MONTHS = {
+  nov: {
+    label: "November 2026",
+    range: "Nov 1 – Nov 30, 2026",
+    labels: ["11/1", "11/2", "11/3", "11/4", "11/5", "11/6", "11/7", "11/8", "11/9", "11/10", "11/11", "11/12", "11/13", "11/14", "11/15", "11/16", "11/17", "11/18", "11/19", "11/20", "11/21", "11/22", "11/23", "11/24", "11/25", "11/26", "11/27", "11/28", "11/29", "11/30"],
+    impressions: [2519, 2014, 870, 2519, 10156, 3473, 1732, 1321, 697, 395, 243, 415, 212, 179, 195, 222, 131, 118, 117, 121, 148, 195, 203, 105, 3756, 2796, 3070, 1320, 567, 1391],
+    engagements: [23, 25, 3, 35, 47, 19, 9, 4, 2, 5, 1, 3, 1, 0, 0, 2, 0, 1, 0, 1, 3, 4, 4, 0, 45, 31, 38, 9, 4, 34],
+    followers: [4, 3, 6, 3, 10, 2, 3, 1, 2, 0, 1, 1, 3, 2, 2, 1, 2, 2, 1, 2, 2, 3, 2, 1, 3, 7, 8, 3, 4, 0],
+    totalImp: 41200, totalEng: 353, totalFol: 84,
+    totalFollowers: 15004, followersAsOf: "Nov 30, 2026",
+    peakDay: "Nov 5", peakVal: "10,156",
+    impTagClass: "neutral", impTagText: "📊 Cooling down",
+    audience: {
+      locations: [{name:"Greater Delhi Area",pct:22.0},{name:"Mumbai Metropolitan Region",pct:14.0},{name:"Greater Bengaluru Area",pct:12.0},{name:"Greater Hyderabad Area",pct:4.0},{name:"Pune/Pimpri-Chinchwad Area",pct:3.0}],
+      seniority: [{name:"Senior",pct:34.0,color:"#6366F1"},{name:"Entry",pct:12.0,color:"#10B981"},{name:"Director",pct:12.0,color:"#F59E0B"},{name:"Manager",pct:7.0,color:"#EF4444"},{name:"CXO",pct:6.0,color:"#8B5CF6"}],
+      industries: [{name:"Business Consulting and Services",pct:11.0},{name:"IT Services and IT Consulting",pct:9.0},{name:"Financial Services",pct:6.0},{name:"Non-profit Organizations",pct:4.0},{name:"Higher Education",pct:4.0}]
+    },
+    posts: [
+      {title:"LinkedIn Post · Nov 4, 2026",date:"Nov 4, 2026",imp:"16,929",badge:"green",url:"https://www.linkedin.com/posts/arun-maira-5499711b4_uncle-what-lies-ahead-four-young-men-share-7522034049700384768-twEI"},
+      {title:"LinkedIn Post · Nov 25, 2026",date:"Nov 25, 2026",imp:"7,159",badge:"indigo",url:"https://www.linkedin.com/posts/arun-maira-5499711b4_can-an-organisation-truly-respect-its-people-share-7530694196521967616-FYYz"},
+      {title:"LinkedIn Post · Oct 28, 2026",date:"Oct 28, 2026",imp:"7,089",badge:"indigo",url:"https://www.linkedin.com/posts/arun-maira-5499711b4_when-i-finished-college-in-1964-i-wanted-share-7520228995402129408-eAMf"},
+      {title:"LinkedIn Post · Nov 26, 2026",date:"Nov 26, 2026",imp:"3,149",badge:"indigo",url:"https://www.linkedin.com/posts/arun-maira-5499711b4_a-person-can-be-the-boss-of-an-organisation-share-7530694925152313344-UUze"},
+      {title:"LinkedIn Post · Oct 26, 2026",date:"Oct 26, 2026",imp:"1,290",badge:"indigo",url:"https://www.linkedin.com/posts/arun-maira-5499711b4_an-organisation-may-have-rules-for-dealing-share-7520228734654709760-wr7I"}
+    ]
+  },
   oct: {
     label: "October 2026",
     range: "Oct 1 – Oct 31, 2026",
@@ -488,7 +514,7 @@ const MONTHS = {
     ]
   }
 };
-const DEFAULT_MONTH = 'oct';
+const DEFAULT_MONTH = 'nov';
 
 // ═══════════════════════════════════════
 // CHARTS
