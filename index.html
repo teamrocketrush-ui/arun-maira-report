@@ -297,7 +297,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <div class="hb-top">
         <div class="hb-left">
           <div class="hb-eyebrow">Total Followers</div>
-                    <div class="hb-number">14,875</div>
+                    <div class="hb-number" id="hbNumber">14,875</div>
           <div class="hb-sub">As of <span id="followersAsOf">Oct 31, 2026</span></div>
         </div>
         <div class="hb-stats">
@@ -362,6 +362,7 @@ const MONTHS = {
     engagements: [62, 25, 58, 75, 54, 58, 34, 10, 70, 17, 22, 17, 45, 19, 3, 30, 9, 5, 6, 3, 3, 6, 0, 6, 5, 56, 18, 91, 23, 93, 12],
     followers: [12, 8, 10, 8, 3, 2, 5, 0, 2, 3, 3, 2, 8, 2, 3, 2, 1, 0, 0, 2, 2, 4, 1, 2, 1, 8, 4, 9, 2, 16, 2],
     totalImp: 48971, totalEng: 935, totalFol: 127,
+    totalFollowers: 14875, followersAsOf: "Oct 31, 2026",
     peakDay: "Oct 30", peakVal: "11,044",
     impTagClass: "green", impTagText: "📈 Growing",
     audience: {
@@ -391,7 +392,7 @@ const MONTHS = {
     peakVal: "14,531",
     impTagClass: "blue",
     impTagText: "📈 Good month",
-    followersAsOf: "Sep 30, 2026",
+    totalFollowers: 14789, followersAsOf: "Sep 30, 2026",
     audience: {
       locations: [{name:"Greater Delhi Area", pct:22}, {name:"Mumbai Metropolitan Region", pct:14}, {name:"Greater Bengaluru Area", pct:12}, {name:"Greater Hyderabad Area", pct:4}, {name:"Pune/Pimpri-Chinchwad Area", pct:3}, {name:"Greater Chennai Area", pct:3}],
       seniority: [{name:"Senior", pct:34, color:"#6366F1"}, {name:"Entry", pct:12, color:"#8B5CF6"}, {name:"Director", pct:12, color:"#A78BFA"}, {name:"Manager", pct:7, color:"#C4B5FD"}, {name:"VP", pct:6, color:"#DDD6FE"}, {name:"CXO", pct:6, color:"#EDE9FE"}],
@@ -418,6 +419,7 @@ const MONTHS = {
     engagements: [37, 55, 156, 112, 141, 71, 61, 50, 31, 47, 18, 50, 32, 56, 27, 33, 39, 9, 55, 32, 68, 18, 57, 65, 40, 51, 47, 49, 15, 37, 21],
     followers: [9, 8, 19, 14, 9, 5, 5, 3, 2, 3, 6, 4, 6, 4, 4, 2, 2, 5, 4, 1, 10, 7, 6, 9, 3, 8, 9, 2, 7, 3, 3],
     totalImp: 47717, totalEng: 1580, totalFol: 182,
+    totalFollowers: 14701, followersAsOf: "Aug 31, 2026",
     peakDay: "Aug 5", peakVal: "4,563",
     impTagClass: "green", impTagText: "📈 Growing",
     audience: {
@@ -441,6 +443,7 @@ const MONTHS = {
     engagements: [14, 4, 31, 31, 14, 233, 92, 77, 126, 53, 31, 21, 124, 35, 65, 28, 47, 24, 17, 12, 8, 6, 8, 277, 65, 112, 132, 78, 202, 65, 75],
     followers: [4, 4, 4, 2, 1, 10, 9, 4, 18, 3, 2, 3, 5, 1, 3, 1, 3, 4, 3, 3, 2, 3, 1, 16, 7, 5, 9, 5, 18, 7, 3],
     totalImp: 48131, totalEng: 2107, totalFol: 163,
+    totalFollowers: 14590, followersAsOf: "Jul 31, 2026",
     peakDay: "Jul 24", peakVal: "6,468",
     impTagClass: "green", impTagText: "📈 Growing",
     audience: {
@@ -466,6 +469,7 @@ const MONTHS = {
     totalImp: 38588,
     totalEng: 1322,
     totalFol: 92,
+    totalFollowers: 14453, followersAsOf: "Jun 29, 2026",
     peakDay: "Jun 6",
     peakVal: "5,091",
     impTagClass: "green",
@@ -560,8 +564,8 @@ function switchMonth(val){
     set('mbPeak','—');set('mbPeakS','See monthly');
     set('impSub','All months combined — daily impressions');
     set('folSub','All months combined — follower growth');
-  const asOfAll=document.getElementById('followersAsOf');
-  if(asOfAll){const keys=Object.keys(MONTHS);const lastRange=MONTHS[keys[keys.length-1]].range;const parts=lastRange.split('–');asOfAll.textContent=parts.length>1?parts[1].trim():lastRange;}
+  const latestM=Object.values(MONTHS).reduce((a,b)=>Date.parse(b.followersAsOf)>Date.parse(a.followersAsOf)?b:a);const tfA=latestM.totalFollowers;
+  set('hbNumber',tfA!=null?tfA.toLocaleString():'—');set('kpiFolTag',tfA!=null?`Total: ${tfA.toLocaleString()}`:'Total: —');set('followersAsOf',tfA!=null?latestM.followersAsOf:'—');
     IC.data.labels=combLabels;IC.data.datasets[0].data=combImp;IC.update();
     FC.data.labels=combLabels;FC.data.datasets[0].data=combFol;FC.update();
     drawSparkline('spark1',combImp,'#6366F1','rgba(99,102,241,0.12)');
@@ -591,8 +595,8 @@ function switchMonth(val){
     set('mbPeak',d.peakDay);set('mbPeakS',`${d.peakVal} impressions`);
     set('impSub',`Post views — ${d.range}`);
     set('folSub',`New followers per day — ${d.label}`);
-  const asOf=document.getElementById('followersAsOf');
-  if(asOf){const parts=d.range.split('–');asOf.textContent=parts.length>1?parts[1].trim():d.range;}
+  const tfM=d.totalFollowers;
+  set('hbNumber',tfM!=null?tfM.toLocaleString():'—');set('kpiFolTag',tfM!=null?`Total: ${tfM.toLocaleString()}`:'Total: —');set('followersAsOf',tfM!=null?d.followersAsOf:'—');
     IC.data.labels=d.labels;IC.data.datasets[0].data=d.impressions;IC.update();
     FC.data.labels=d.labels;FC.data.datasets[0].data=d.followers;FC.update();
     drawSparkline('spark1',d.impressions,'#6366F1','rgba(99,102,241,0.12)');
